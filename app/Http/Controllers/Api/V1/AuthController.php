@@ -44,4 +44,14 @@ class AuthController extends Controller
             'User retrieved successfully'
         );
     }
+
+    public function logout(Request $request)
+    {
+        $request->user()->currentAccessToken()->delete();
+
+        return ApiResponse::success(
+            null,
+            'Logged out successfully'
+        );
+    }
 }
