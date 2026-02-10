@@ -36,4 +36,12 @@ class AuthController extends Controller
             'Login Successfull'
         );
     }
+
+    public function me(Request $request)
+    {
+        return ApiResponse::success(
+            new UserResource($request->user()),
+            'User retrieved successfully'
+        );
+    }
 }
